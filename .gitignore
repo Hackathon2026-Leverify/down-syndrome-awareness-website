@@ -1,0 +1,10 @@
+backup/
+preview-images/
+consent*
+__pycache__/
+.DS_Store
+.env
+preview.html
+.env.*
+.netlify/
+node_modules/
