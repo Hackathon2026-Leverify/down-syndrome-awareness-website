@@ -43,9 +43,9 @@ def guide(k,col,wide=False):
         inner=b.decode_contents()
         body=f'<div class="gd gd2"><nav class="toc" aria-label="On this page"><strong>{t("On this page","اس صفحے پر")}</strong><ul>{nav}</ul></nav><div>{inner}</div></div>' if nav.count('<li>')>2 else f'<div class="gd">{inner}</div>'
     views+=view(k,col,e,u,ce,cu,body)
-for k,c in (('start',BUT),('ill',BLU),('first',MIN),('heart',BLU),('other',LIL),('help',SKY),('doctors',SKY)):guide(k,c)
+for k,c in (('start',BUT),('ill',BLU),('first',MIN),('heart',BLU),('other',LIL),('help',SKY),('doctors',SKY),('schools',BUT)):guide(k,c)
 ALL=[('For parents','والدین کے لیے',[('story','Our story','ہماری کہانی'),('start','New parents: start here','نئے والدین: یہاں سے شروع کریں'),('myths','Myth breakers','غلط فہمیاں'),('families','Stories','کہانیاں'),('help','Find help','مدد تلاش کریں')]),
 ('Health','صحت',[('ill','When your child is ill','جب بچہ بیمار ہو'),('health','Health checks by age','عمر کے مطابق معائنے'),('first','The first year, and up to five','پہلا سال، اور پانچ سال تک'),('heart','Heart conditions','دل کے امراض'),('other','Other health conditions','صحت کے دوسرے مسائل')]),
 ('Learning and play','سیکھنا اور کھیلنا',[('therapies','Therapy','تھراپی'),('athome','At home','گھر پر'),('videos','Videos','ویڈیوز')]),
-('For professionals','ماہرین کے لیے',[('doctors','For doctors: how to tell parents','ڈاکٹروں کے لیے: والدین کو کیسے بتائیں')])]
+('For professionals','ماہرین کے لیے',[('doctors','For doctors: how to tell parents, gently','ڈاکٹروں کے لیے: والدین کو نرمی سے کیسے بتائیں'),('schools','For schools: every child belongs','اسکولوں کے لیے: کلاس ہر بچے کی ہے')])]
 views+=view('pages',MIN,'All pages','تمام صفحات','Everything, in one place.','سب کچھ، ایک جگہ۔','<div class="allp">'+''.join(f'<div><h2>{t(e,u)}</h2><div class="links">'+''.join(f'<a href="#{i}">{t(a,b)}{arrow}</a>' for i,a,b in L)+'</div></div>' for e,u,L in ALL)+'</div>')
