@@ -2,7 +2,8 @@
 import shutil,html as H_
 SITE_NAME=('Down Syndrome Guide','ڈاؤن سنڈروم گائیڈ')  # change here, then rebuild: updates every page
 SITE_URL=''      # set to https://the-domain once it is bought: adds canonical links, language links and a sitemap
-DRAFT=True       # set to False only at launch: removes the banner and lets search engines list the site
+BANNER=False     # True shows a "Draft" strip at the top of every page
+DRAFT=True       # True hides the site from search engines. Set to False once the domain is connected
 PG={ # id: (file, title en, title ur, description en, description ur)
 'home':('index','Down syndrome: kind, clear help for parents','ڈاؤن سنڈروم: والدین کے لیے واضح اور ہمدردانہ مدد','Down syndrome help for parents, in English and Urdu: what to do first, health checks, therapy, play at home, and where to find support.','والدین کے لیے ڈاؤن سنڈروم کی رہنمائی: پہلے کیا کریں، صحت کے معائنے، تھراپی، گھر پر کھیل، اور مدد کہاں ملے گی۔'),
 'start':('new-parents','New baby with Down syndrome: start here','بچے کو ڈاؤن سنڈروم ہے؟ یہاں سے شروع کریں','Just told your baby has Down syndrome? What to do tonight, what it means, what to ask the doctor, and when to go to hospital.','ابھی پتا چلا کہ بچے کو ڈاؤن سنڈروم ہے؟ آج رات کیا کریں، اس کا مطلب کیا ہے، اور ڈاکٹر سے کیا پوچھیں۔'),
@@ -23,7 +24,7 @@ PG={ # id: (file, title en, title ur, description en, description ur)
 'pages':('all-pages','All pages','تمام صفحات','Every page on this website.','اس ویب سائٹ کے تمام صفحات۔')}
 ATTR={'Main':'مرکزی مینو','Footer':'نیچے کا مینو','Age':'عمر','At home topics':'گھر پر کے موضوعات','Whose story':'کس کی کہانی','On this page':'اس صفحے پر','A baby girl in a pink dress with a flower headband, holding a leaf':'گلابی کپڑوں اور پھولوں والے ہیئر بینڈ میں ایک بچی، ہاتھ میں پتا لیے ہوئے','Illustration: two parents leaning over their sleeping baby':'تصویر: امی ابو اپنے سوئے ہوئے بچے پر جھکے ہوئے'}
 name=t(*SITE_NAME)
-banner=f'<div class="dr">{t("Draft. Still being finished.","مسودہ۔ ابھی مکمل نہیں ہوا۔")}</div>' if DRAFT else ''
+banner=f'<div class="dr">{t("Draft. Still being finished.","مسودہ۔ ابھی مکمل نہیں ہوا۔")}</div>' if BANNER else ''
 def head(btn):return f'<a class="skip" href="#main">{t("Skip to content","مواد پر جائیں")}</a>\n{banner}\n<header class="top"><div class="in"><a class="brand" href="#home">{logo}<span>{name}</span></a><nav class="nv" id="nv" aria-label="Main">{NV}<a class="sos" href="#ill">{t("Child ill?","بچہ بیمار ہے؟")}</a></nav>{btn}<button type="button" id="mb" aria-expanded="false" aria-controls="nv">{t("Menu","مینو")}</button></div></header>'
 foot=f'<footer class="ft"><div class="in"><div><a class="brand" href="#home">{logo}<span>{name}</span></a><p>{t("General information, not medical advice. Always speak to your child’s doctor.","یہ عام معلومات ہیں، طبی مشورہ نہیں۔ ہمیشہ اپنے بچے کے ڈاکٹر سے بات کریں۔")}</p></div><nav aria-label="Footer"><a href="#story">{t("Our story","ہماری کہانی")}</a>{NV}<a href="#doctors">{t("For doctors","ڈاکٹروں کے لیے")}</a><a href="#schools">{t("For schools","اسکولوں کے لیے")}</a><a href="#pages">{t("All pages","تمام صفحات")}</a></nav></div></footer>'
 css=open(D+'site.css').read();js=open(D+'site.js').read()

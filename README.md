@@ -2,7 +2,7 @@
 
 A website for parents, in English and Urdu. It is plain HTML, CSS and a little JavaScript, with no server or database.
 
-**Status: draft, not launched yet.** Every page carries a draft banner and asks search engines not to list it. Read [GUIDELINES.md](GUIDELINES.md) before changing any content.
+**Status: live, but hidden from search engines** until the domain is connected. Read [GUIDELINES.md](GUIDELINES.md) before changing any content.
 
 ## Project structure
 
@@ -86,7 +86,7 @@ First connection: **Add new project > Import an existing project > GitHub**, cho
 In `src/output.py`:
 
 1. Set `SITE_NAME`, and `SITE_URL` to the address, for example `https://example.netlify.app` with no slash at the end. This adds language and canonical links.
-2. Set `DRAFT=False`. This removes the banner, lets search engines list the site, and adds a sitemap.
+2. Set `DRAFT=False`. This lets search engines list the site and adds a sitemap.
 3. Build, commit and push.
 
 The family approved their story and photo, and the Urdu was checked, on 24 December 2026. Before launch, the "Add yours" form must be connected or removed. It sends nothing at present.
